@@ -1,27 +1,46 @@
 import java.util.ArrayList;
-import java.util.Scanner;
 import java.util.List;
 
 public class Funcionario {
     private int id;
     private String nome;
-    private String cargo;
+    private Cargo cargo;
     private double salario;
-    private List<RegistroPonto> registroPontos;
+    private List<RegistroPonto> registroPontos = new ArrayList<>();
 
-    public Funcionario(int id, String nome,  String cargo, double salario) {
+    public Funcionario(int id, String nome, Cargo cargo, double salario) {
         this.id = id;
         this.nome = nome;
         this.cargo = cargo;
         this.salario = salario;
         this.registroPontos = new ArrayList<>();
     }
+
+    // EXCLUI Estagiário da possibilidade de registro como funcionário
+    public boolean podeRegistrarPonto() {
+        return this.cargo != Cargo.ESTAGIARIO;
+    }
+
+    // Adiciona registro de ponto ao funcionário que possui ID
+    public void adicionarRegistroPonto(RegistroPonto registro) {
+        if (!podeRegistrarPonto()) {
+            throw new IllegalStateException("Estagiários não possuem registro de ponto.");
+        }
+        this.registroPontos.add(registro);
+
+    }
+
+    // ========== Getters e Setters ===========
     public int getId() {
         return id;
     }
 
     public String getNome() {
         return nome;
+    }
+
+    public Cargo getCargo() {
+        return cargo;
     }
 
     public void adicionarPonto(RegistroPonto registro) {
