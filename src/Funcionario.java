@@ -1,33 +1,21 @@
 import java.util.ArrayList;
+import java.util.Scanner;
 import java.util.List;
 
 public class Funcionario {
     private int id;
     private String nome;
-    private Cargo cargo;
+    private String cargo;
     private double salario;
-    private int horasExtrasUtilizadas;
     private List<RegistroPonto> registroPontos;
 
-    public Funcionario(int id, String nome, Cargo cargo, double salario) {
+    public Funcionario(int id, String nome,  String cargo, double salario) {
         this.id = id;
         this.nome = nome;
         this.cargo = cargo;
         this.salario = salario;
-        this.horasExtrasUtilizadas = 0;
         this.registroPontos = new ArrayList<>();
     }
-
-    // Adiciona registro de ponto ao funcionário que possui ID
-    public void adicionarRegistroPonto(RegistroPonto registro) {
-        if (!podeRegistrarPonto()) {
-            throw new IllegalStateException("Estagiários não possuem registro de ponto.");
-        }
-        this.registroPontos.add(registro);
-
-    }
-
-    // ========== Getters e Setters ===========
     public int getId() {
         return id;
     }
@@ -36,22 +24,8 @@ public class Funcionario {
         return nome;
     }
 
-    public Cargo getCargo() {
-        return cargo;
-    }
-
-    // EXCLUI Estagiário da possibilidade de registro como funcionário
-    public boolean podeRegistrarPonto() {
-        return this.cargo != Cargo.ESTAGIARIO;
-    }
-
-    public int getHorasExtrasRestantes() {
-        return cargo.getLimiteHorasExtras() - horasExtrasUtilizadas;
-    }
-
-    public void adicionarPonto(RegistroPonto registro, int horasExtrasNoDia) {
+    public void adicionarPonto(RegistroPonto registro) {
         this.registroPontos.add(registro);
-        this.horasExtrasUtilizadas += horasExtrasNoDia;
     }
 
     public List<RegistroPonto> getRegistroPontos() {
